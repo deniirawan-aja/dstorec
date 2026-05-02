@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>D.Store Computer</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#efefef;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+margin:30px auto;
+width:90%;
+background:#ddd;
+border-radius:40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+}
+
+.menu{
+display:flex;
+list-style:none;
+gap:40px;
+}
+
+.menu a{
+text-decoration:none;
+font-size:22px;
+color:#222;
+}
+
+.right-nav{
+display:flex;
+gap:35px;
+align-items:center;
+}
+
+
+/* CART ICON */
+.cart{
+position:relative;
+cursor:pointer;
+font-size:28px;
+}
+
+#cartCount{
+background:red;
+color:white;
+padding:4px 8px;
+border-radius:50%;
+position:absolute;
+top:-10px;
+right:-18px;
+font-size:12px;
+}
+
+
+/* HERO */
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 70px;
+}
+
+.left h1{
+font-size:90px;
+line-height:.95;
+}
+
+.left p{
+font-size:25px;
+margin:25px 0;
+max-width:500px;
+}
+
+.main-btn{
+padding:18px 60px;
+font-size:24px;
+border-radius:50px;
+border:2px solid #333;
+background:white;
+cursor:pointer;
+transition:.4s;
+}
+
+.main-btn:hover{
+background:#4e94ff;
+color:white;
+}
+
+.hero-img{
+width:550px;
+border-radius:30px;
+animation:float 5s infinite;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-20px);
+}
+}
+
+
+
+/* PRODUCTS */
+.products{
+padding:80px 60px;
+text-align:center;
+}
+
+.products h2{
+font-size:50px;
+margin-bottom:50px;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-15px);
+}
+
+.card img{
+width:100%;
+border-radius:20px;
+}
+
+.card h3{
+margin:25px 0;
+font-size:28px;
+}
+
+.card p{
+font-size:22px;
+margin-bottom:20px;
+}
+
+.card button{
+padding:15px 40px;
+font-size:22px;
+border-radius:40px;
+border:none;
+background:#4e94ff;
+color:white;
+cursor:pointer;
+}
+
+
+/* SIDEBAR KERANJANG */
+.cart-sidebar{
+position:fixed;
+top:0;
+right:-420px;
+width:380px;
+height:100%;
+background:white;
+box-shadow:-5px 0 25px rgba(0,0,0,.2);
+transition:.4s;
+display:flex;
+flex-direction:column;
+z-index:999;
+}
+
+.cart-sidebar.active{
+right:0;
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+padding:25px;
+border-bottom:1px solid #ddd;
+}
+
+.cart-header h2{
+font-size:30px;
+}
+
+.cart-header span{
+cursor:pointer;
+font-size:28px;
+}
+
+#cartItems{
+flex:1;
+overflow:auto;
+padding:20px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #eee;
+padding-bottom:15px;
+margin-bottom:20px;
+}
+
+.qty button{
+padding:4px 10px;
+margin:4px;
+cursor:pointer;
+}
+
+.cart-footer{
+padding:20px;
+border-top:1px solid #ddd;
+}
+
+.cart-footer h3{
+margin-bottom:15px;
+}
+
+.checkout{
+width:100%;
+padding:14px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+.hero{
+flex-direction:column;
+gap:50px;
+}
+
+.product-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:700px){
+
+.menu{
+display:none;
+}
+
+.left h1{
+font-size:60px;
+}
+
+.product-grid{
+grid-template-columns:1fr;
+}
+
+.hero-img{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">
+D.Store Computer
+</div>
+
+<ul class="menu">
+<li><a href="#">Home</a></li>
+<li><a href="#">Produk</a></li>
+<li><a href="#">About</a></li>
+</ul>
+
+<div class="right-nav">
+
+<div class="cart" onclick="toggleCart()">
+🛒
+<span id="cartCount">0</span>
+</div>
+
+</div>
+
+</nav>
+
+
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="left">
+<h1>SMART <br> LAPTOP</h1>
+
+<p>
+Temukan laptop terbaik untuk kerja,
+gaming dan kuliah.
+</p>
+
+<button class="main-btn">
+Shop Now
+</button>
+</div>
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200"
+class="hero-img">
+
+</section>
+
+
+
+<!-- PRODUK -->
+<section class="products">
+
+<h2>Our Products</h2>
+
+<div class="product-grid">
+
+
+<div class="card">
+<img src="https://via.placeholder.com/300x220">
+<h3>Asus ROG</h3>
+<p>Rp15.000.000</p>
+
+<button onclick="addToCart('Asus ROG',15000000)">
+Tambah
+</button>
+</div>
+
+
+<div class="card">
+<img src="https://via.placeholder.com/300x220">
+<h3>Acer Nitro</h3>
+<p>Rp12.000.000</p>
+
+<button onclick="addToCart('Acer Nitro',12000000)">
+Tambah
+</button>
+</div>
+
+
+<div class="card">
+<img src="https://via.placeholder.com/300x220">
+<h3>Macbook Air</h3>
+<p>Rp18.000.000</p>
+
+<button onclick="addToCart('Macbook Air',18000000)">
+Tambah
+</button>
+</div>
+
+
+<div class="card">
+<img src="https://via.placeholder.com/300x220">
+<h3>Lenovo Legion</h3>
+<p>Rp14.000.000</p>
+
+<button onclick="addToCart('Lenovo Legion',14000000)">
+Tambah
+</button>
+</div>
+
+
+</div>
+</section>
+
+
+
+
+<!-- SIDEBAR KERANJANG -->
+<div id="cartSidebar" class="cart-sidebar">
+
+<div class="cart-header">
+<h2>Keranjang</h2>
+<span onclick="toggleCart()">✖</span>
+</div>
+
+<div id="cartItems"></div>
+
+<div class="cart-footer">
+<h3>Total :
+Rp <span id="cartTotal">0</span>
+</h3>
+
+<button class="checkout">
+Checkout
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<script>
+
+let cart=
+JSON.parse(localStorage.getItem("cart")) || [];
+
+
+function saveCart(){
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+}
+
+
+function toggleCart(){
+document
+.getElementById("cartSidebar")
+.classList.toggle("active");
+}
+
+
+function addToCart(nama,harga){
+
+let item=
+cart.find(i=>i.nama===nama);
+
+if(item){
+item.qty++;
+}else{
+
+cart.push({
+nama:nama,
+harga:harga,
+qty:1
+});
+
+}
+
+saveCart();
+renderCart();
+
+}
+
+
+
+function plus(i){
+cart[i].qty++;
+saveCart();
+renderCart();
+}
+
+
+function minus(i){
+
+if(cart[i].qty>1){
+cart[i].qty--;
+}else{
+cart.splice(i,1);
+}
+
+saveCart();
+renderCart();
+
+}
+
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+saveCart();
+renderCart();
+
+}
+
+
+
+function renderCart(){
+
+let html="";
+let total=0;
+let count=0;
+
+
+cart.forEach((item,i)=>{
+
+total+=item.harga*item.qty;
+count+=item.qty;
+
+html+=`
+<div class="cart-item">
+
+<div>
+<b>${item.nama}</b><br>
+Rp ${item.harga.toLocaleString()}
+</div>
+
+<div class="qty">
+
+<button onclick="minus(${i})">
+-
+</button>
+
+${item.qty}
+
+<button onclick="plus(${i})">
++
+</button>
+
+<br>
+
+<button onclick="removeItem(${i})">
+Hapus
+</button>
+
+</div>
+
+</div>
+`;
+
+});
+
+
+document.getElementById(
+"cartItems"
+).innerHTML=html;
+
+
+document.getElementById(
+"cartTotal"
+).innerText=
+total.toLocaleString();
+
+
+document.getElementById(
+"cartCount"
+).innerText=count;
+
+}
+
+
+renderCart();
+
+</script>
+
+
+</body>
+</html>
